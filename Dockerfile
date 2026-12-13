@@ -16,7 +16,7 @@ RUN pnpm install --frozen-lockfile
 COPY . .
 RUN pnpm --filter @iammikz/srui build && pnpm --filter docs build
 
-FROM nginx:1.27-alpine
+FROM nginx:1.31.9-alpine
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /repo/apps/docs/dist /usr/share/nginx/html
 EXPOSE 80
