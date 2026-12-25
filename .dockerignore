@@ -8,3 +8,10 @@ packages/react/tests/.playwright-visual
 packages/react/tests/visual.spec.ts-snapshots
 **/*.tsbuildinfo
 *.tgz
+.git
+.agents
+.codex
+.aws
+**/.env
+**/.env.*
+!**/.env.example

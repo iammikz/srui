@@ -1,0 +1,32 @@
+diff --git a/dist/shared/vite-react-ssg.nfRPjkkY.mjs b/dist/shared/vite-react-ssg.nfRPjkkY.mjs
+--- a/dist/shared/vite-react-ssg.nfRPjkkY.mjs
++++ b/dist/shared/vite-react-ssg.nfRPjkkY.mjs
+@@ -487,7 +487,7 @@
+     const styleCollector = getStyleCollector ? await getStyleCollector() : null;
+     const helmetContext = {};
+     let routerContext = null;
+-    const { StaticRouterProvider, createStaticHandler, createStaticRouter } = await import('react-router-dom/server.js');
++    const { StaticRouterProvider, createStaticHandler, createStaticRouter } = await import('react-router-dom');
+     const { dataRoutes, query } = createStaticHandler([...routes], { basename: base });
+     const _context = await query(request);
+     if (_context instanceof Response)
+@@ -551,7 +551,7 @@
+   request,
+   routeId
+ }) {
+-  const { json } = await import('react-router-dom');
++  const json = (value) => Response.json(value);
+   const result = await loader({
+     request: stripDataParam(stripIndexParam(request)),
+     params
+diff --git a/dist/shared/vite-react-ssg.DMvCQLH5.d.ts b/dist/shared/vite-react-ssg.DMvCQLH5.d.ts
+--- a/dist/shared/vite-react-ssg.DMvCQLH5.d.ts
++++ b/dist/shared/vite-react-ssg.DMvCQLH5.d.ts
+@@ -1,6 +1,6 @@
+ import { Options } from 'beasties';
+ import { ReactElement, ReactNode } from 'react';
+-import { createBrowserRouter, NonIndexRouteObject, IndexRouteObject, FutureConfig } from 'react-router-dom';
++import { createBrowserRouter, NonIndexRouteObject, IndexRouteObject, Future as FutureConfig } from 'react-router-dom';
+ 
+ type Router = ReturnType<typeof createBrowserRouter>;
+ interface CrittersOptions {

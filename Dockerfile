@@ -11,7 +11,8 @@ COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY packages/react/package.json packages/react/
 COPY apps/demo/package.json apps/demo/
 COPY apps/docs/package.json apps/docs/
-RUN pnpm install --frozen-lockfile
+COPY patches ./patches
+RUN pnpm install --frozen-lockfile --ignore-scripts
 
 COPY . .
 RUN pnpm --filter @iammikz/srui build && pnpm --filter docs build
